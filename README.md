@@ -10,13 +10,13 @@ Les programmes se trouvent dans `release/` après fabrication (voir « Développ
 **Linux** (Debian, Ubuntu, 64 bits) :
 
 ```sh
-sudo apt install ./release/sirr_0.8.0_amd64.deb
+sudo apt install ./release/sirr_0.8.1_amd64.deb
 ```
 
 **Windows** 10 ou 11, 64 bits :
 
-- `Sirr-Installation-0.8.0.exe` : installation classique, sans droits d'administrateur.
-- `Sirr-Portable-0.8.0.exe` : à lancer directement, sans installation.
+- `Sirr-Installation-0.8.1.exe` : installation classique, sans droits d'administrateur.
+- `Sirr-Portable-0.8.1.exe` : à lancer directement, sans installation.
 
 Ces programmes ne sont pas signés par un certificat : Windows SmartScreen affiche un avertissement
 (« Informations complémentaires », puis « Exécuter quand même »).
@@ -117,6 +117,7 @@ npm start               # lancer
 npm test                # tests du cœur et de la couche Windows
 npm run test:ui         # tests de l'application réelle (sous Windows, des fenêtres s'ouvrent)
 npm run dist:linux      # fabriquer le paquet .deb
+npm run dist:ubuntu     # préparer le paquet source pour Launchpad (voir debian/)
 npm run dist:windows    # fabriquer les .exe, depuis Windows ou Linux
 ```
 

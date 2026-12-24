@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Sirr
+Comment=Organise and encrypt your conversations, without sending anything
+Comment[fr]=Organise et chiffre vos conversations, sans jamais rien envoyer
+Exec=sirr
+Icon=sirr
+Terminal=false
+Type=Application
+Categories=Utility;Security;
+StartupWMClass=sirr

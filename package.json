@@ -1,7 +1,7 @@
 {
   "name": "sirr",
   "productName": "Sirr",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Organise et chiffre vos conversations, sans jamais rien envoyer",
   "homepage": "https://localhost/",
   "author": "Sirr <sirr@localhost>",
@@ -15,7 +15,8 @@
     "test": "node --test test/core.test.js test/windows.test.js",
     "test:ui": "npm run build && node --test test/ui.test.js",
     "dist:linux": "npm run build && electron-builder --linux deb",
-    "dist:windows": "npm run build && node scripts/dist-windows.mjs"
+    "dist:windows": "npm run build && node scripts/dist-windows.mjs",
+    "dist:ubuntu": "node scripts/source-ubuntu.mjs"
   },
   "build": {
     "appId": "app.sirr.desktop",
@@ -62,6 +63,8 @@
     }
   },
   "devDependencies": {
+    "@electron/asar": "^3.4.1",
+    "@electron/fuses": "^1.8.0",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",

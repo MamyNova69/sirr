@@ -1,0 +1,9 @@
+# Autorise le bac à sable de Chromium, qu'Ubuntu réserve aux programmes déclarés.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile sirr /usr/lib/sirr/sirr flags=(unconfined) {
+  userns,
+
+  include if exists <local/sirr>
+}

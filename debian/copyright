@@ -1,0 +1,24 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Sirr
+Source: https://github.com/MamyNova69/sirr
+
+Files: *
+Copyright: 2026 MamyNova69
+License: GPL-3
+ On Debian systems, the full text of the GNU General Public License
+ version 3 can be found in /usr/share/common-licenses/GPL-3.
+
+Files: vendor/electron/*
+Copyright: Electron contributors
+           2013-2020 GitHub Inc.
+           The Chromium Authors
+License: Expat and others
+ Electron is under the MIT licence (vendor/electron/LICENSE). Chromium and its
+ components are under the licences listed in
+ vendor/electron/LICENSES.chromium.html, installed in /usr/lib/sirr.
+
+Files: vendor/node_modules/*
+Copyright: their respective authors
+License: Expat and others
+ Each library carries its own licence file in its folder. kdbxweb, hash-wasm
+ and fflate, included in the program, are under the MIT licence.

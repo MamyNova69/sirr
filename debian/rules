@@ -1,0 +1,38 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	ln -sfn vendor/node_modules node_modules
+
+override_dh_auto_build:
+	node build.mjs
+	node scripts/assemble-linux.mjs vendor/electron debian/app
+
+override_dh_auto_test:
+	node --test test/core.test.js test/windows.test.js
+
+override_dh_auto_clean:
+	rm -rf dist debian/app debian/app.asar-src node_modules
+
+override_dh_auto_install:
+	install -d debian/sirr/usr/lib/sirr
+	cp -a debian/app/. debian/sirr/usr/lib/sirr/
+	install -Dm755 debian/sirr.sh debian/sirr/usr/bin/sirr
+	install -Dm644 debian/sirr.desktop debian/sirr/usr/share/applications/sirr.desktop
+	install -Dm644 build/icon.png debian/sirr/usr/share/icons/hicolor/512x512/apps/sirr.png
+	install -Dm644 debian/sirr.apparmor debian/sirr/etc/apparmor.d/sirr
+
+override_dh_installdeb:
+	dh_apparmor --profile-name=sirr -psirr
+	dh_installdeb
+
+# Electron est fourni déjà compilé : ses fichiers ne doivent pas être modifiés.
+override_dh_strip override_dh_dwz override_dh_makeshlibs override_dh_strip_nondeterminism:
+
+override_dh_shlibdeps:
+	dh_shlibdeps -l$(CURDIR)/debian/sirr/usr/lib/sirr
+
+override_dh_builddeb:
+	dh_builddeb -- -Zxz

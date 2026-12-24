@@ -7,7 +7,14 @@ le message chiffré dans la messagerie de votre choix.
 
 Les programmes se trouvent dans `release/` après fabrication (voir « Développer »).
 
-**Linux** (Debian, Ubuntu, 64 bits) :
+**Ubuntu 26.04**, 64 bits :
+
+```sh
+sudo add-apt-repository ppa:remicurie/sirr
+sudo apt install sirr
+```
+
+**Linux** (Debian, Ubuntu, 64 bits), avec le fichier :
 
 ```sh
 sudo apt install ./release/sirr_0.8.1_amd64.deb

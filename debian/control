@@ -29,7 +29,7 @@ Build-Depends: debhelper-compat (= 13),
                libxkbcommon0,
                libxrandr2
 Standards-Version: 4.7.0
-Homepage: https://github.com/MamyNova69/sirr
+Homepage: https://launchpad.net/~remicurie/+archive/ubuntu/sirr
 Rules-Requires-Root: no
 
 Package: sirr

@@ -1,9 +1,10 @@
 // Prépare le paquet source pour Launchpad, dans release/ubuntu.
 // Launchpad compile sans Internet : Electron et les bibliothèques sont joints dans
 // une seconde archive (dossier vendor/). Le code est pris dans le dernier commit.
-// Signature : DEBSIGN_KEYID=<empreinte> npm run dist:ubuntu
+// DEBSIGN_KEYID=<empreinte> DEBEMAIL=<adresse du compte Launchpad> npm run dist:ubuntu
+// DEBEMAIL remplace, dans le paquet seulement, l'adresse anonyme gardée dans git.
 import { execFileSync } from 'node:child_process';
-import { cp, mkdir, readFile, rm } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const run = (cmd, args, cwd = '.') =>
@@ -50,6 +51,14 @@ run('tar', ['xf', 'code.tar'], out);
 run('tar', [...owner, `--exclude=sirr-${version}/debian`, '-cJf', `sirr_${version}.orig.tar.xz`, `sirr-${version}`], out);
 run('tar', [...owner, '-cJf', `sirr_${version}.orig-vendor.tar.xz`, 'vendor'], out);
 run('mv', [vendor, src]);
+const email = process.env.DEBEMAIL;
+if (email) {
+  for (const name of ['control', 'changelog']) {
+    const file = path.join(src, 'debian', name);
+    const text = await readFile(file, 'utf8');
+    await writeFile(file, text.replace(/<[^<>\s]+@users\.noreply\.github\.com>/g, () => `<${email}>`));
+  }
+}
 const key = process.env.DEBSIGN_KEYID;
 run('dpkg-buildpackage', ['-S', '-sa', '-d', '-nc', ...(key ? [`-k${key}`] : ['-us', '-uc'])], src);
 await rm(path.join(out, 'code.tar'));

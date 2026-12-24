@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Sirr
-Source: https://github.com/MamyNova69/sirr
+Source: https://launchpad.net/~remicurie/+archive/ubuntu/sirr
 
 Files: *
 Copyright: 2026 MamyNova69

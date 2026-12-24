@@ -3,6 +3,14 @@
 Organise vos conversations et chiffre vos messages. Sirr **n'envoie rien** : vous copiez
 le message chiffré dans la messagerie de votre choix.
 
+## À propos de ce projet
+
+**Sirr a été réalisé par une IA.** Claude (Anthropic) a écrit tout le code ; je n'ai fait que lui donner les
+instructions. C'est mon premier projet avec une IA, et il suffit largement à mes besoins.
+
+> **Usage professionnel ou sensible :** Sirr n'a pas été audité. Tournez-vous plutôt vers une solution
+> qui a fait l'objet d'un véritable audit de sécurité.
+
 ## Installer
 
 ### Ubuntu 26.04 (64 bits)

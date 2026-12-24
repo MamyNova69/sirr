@@ -5,22 +5,19 @@ le message chiffré dans la messagerie de votre choix.
 
 ## Installer
 
-Les programmes se trouvent dans `release/` après fabrication (voir « Développer »).
-
-**Ubuntu 26.04**, 64 bits :
+### Ubuntu 26.04 (64 bits)
 
 ```sh
-sudo add-apt-repository ppa:remicurie/sirr
-sudo apt install sirr
+sudo add-apt-repository -y ppa:remicurie/sirr && sudo apt install sirr
 ```
 
-**Linux** (Debian, Ubuntu, 64 bits), avec le fichier :
+Le dépôt n'est à ajouter qu'une fois : les nouvelles versions arrivent ensuite avec les mises à jour du système.
+Pour désinstaller : `sudo apt remove sirr`. Vos coffres ne sont pas supprimés.
 
-```sh
-sudo apt install ./release/sirr_0.8.1_amd64.deb
-```
+### Windows 10 ou 11 (64 bits)
 
-**Windows** 10 ou 11, 64 bits :
+Pas encore de téléchargement : la version Windows se fabrique depuis le code (voir « Développer ») et n'a pas
+encore été essayée sur un vrai Windows. On obtient dans `release/` :
 
 - `Sirr-Installation-0.8.1.exe` : installation classique, sans droits d'administrateur.
 - `Sirr-Portable-0.8.1.exe` : à lancer directement, sans installation.
@@ -28,7 +25,7 @@ sudo apt install ./release/sirr_0.8.1_amd64.deb
 Ces programmes ne sont pas signés par un certificat : Windows SmartScreen affiche un avertissement
 (« Informations complémentaires », puis « Exécuter quand même »).
 
-Le coffre `.kdbx`, le dossier `-fichiers` et les messages sont les mêmes sur les deux systèmes.
+Le coffre `.kdbx`, le dossier `-fichiers` et les messages sont prévus pour passer d'un système à l'autre.
 
 ## Utilisation
 
@@ -97,6 +94,7 @@ Un texte en cours de saisie, non chiffré, est alors perdu.
 
 ## Limites
 
+- Sirr n'a pas fait l'objet d'un audit de sécurité indépendant.
 - La taille d'une pièce jointe reste visible. Les métadonnées de l'original (lieu et date d'une photo)
   sont conservées : votre contact les reçoit.
 - Sans comparaison du code de sécurité, quelqu'un capable de modifier vos messages en route peut

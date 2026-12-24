@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src sirr-piece:; media-src sirr-piece:; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sirr</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="unlock" hidden>
+    <form id="unlock-form">
+      <div class="row">
+        <h1 class="grow">Sirr</h1>
+        <select id="language" aria-label="Langue / Language"></select>
+      </div>
+      <p id="unlock-hint">Vos conversations sont enregistrées dans un fichier KeePass chiffré.</p>
+      <p id="unlock-path" hidden></p>
+      <div id="unlock-fields" hidden>
+        <label>Mot de passe
+          <input id="password" type="password" autocomplete="off">
+        </label>
+        <label id="confirm-row">Confirmer le mot de passe
+          <input id="password2" type="password" autocomplete="off">
+        </label>
+        <p id="unlock-warning" class="muted">12 caractères au minimum. Ce mot de passe ne peut pas être récupéré en cas d’oubli.</p>
+        <button id="unlock-submit" class="primary" type="submit">Ouvrir</button>
+      </div>
+      <p id="unlock-error" class="error" role="alert"></p>
+      <div class="row">
+        <button id="pick-existing" type="button">Ouvrir un fichier…</button>
+        <button id="pick-new" type="button">Créer un fichier…</button>
+      </div>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <aside>
+      <header>
+        <strong>Contacts</strong>
+        <button id="lock" type="button" title="Refermer le coffre">Verrouiller</button>
+      </header>
+      <ul id="contacts"></ul>
+      <button id="new-contact" class="primary" type="button">+ Nouveau contact</button>
+    </aside>
+
+    <section>
+      <div id="empty">Créez ou sélectionnez un contact pour commencer.</div>
+      <div id="chat" hidden>
+        <header>
+          <div id="chat-heading">
+            <strong id="chat-name"></strong>
+            <span id="chat-members" class="muted"></span>
+          </div>
+          <button id="add-participant" type="button">+ Participant</button>
+          <button id="edit-contact" type="button">Sécurité et contact</button>
+        </header>
+        <ol id="messages"></ol>
+        <p id="banner" hidden></p>
+        <p id="status" role="status"></p>
+        <div id="composer">
+          <textarea id="input" rows="3"
+            placeholder="Écrivez un message à chiffrer, ou collez un message à déchiffrer…"></textarea>
+          <div class="actions">
+            <button id="attach" type="button" title="Chiffrer une photo, une vidéo, un son ou tout autre fichier">📎 Joindre…</button>
+            <button id="open-file" type="button" title="Déchiffrer une pièce jointe reçue">Ouvrir .sirr…</button>
+            <span class="grow"></span>
+            <button id="decrypt" type="button">Déchiffrer</button>
+            <button id="encrypt" class="primary" type="button" title="Ctrl + Entrée">Chiffrer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="contact-dialog">
+    <form id="contact-form" method="dialog">
+      <h2 id="contact-title"></h2>
+      <label>Nom
+        <input id="contact-name" type="text" maxlength="100" autocomplete="off">
+      </label>
+      <div id="contact-security">
+        <p id="security-text"></p>
+        <p id="security-code"></p>
+        <label id="verified-row" class="check">
+          <input id="contact-verified" type="checkbox"> J’ai comparé ce code avec mon contact
+        </label>
+        <button id="contact-restart" type="button">Recommencer l’échange de clés</button>
+      </div>
+      <p id="contact-error" class="error" role="alert"></p>
+      <div class="row end">
+        <button id="contact-delete" class="danger" type="button">Supprimer</button>
+        <span class="grow"></span>
+        <button id="contact-cancel" type="button">Annuler</button>
+        <button id="contact-save" class="primary" type="submit">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="participant-dialog">
+    <form id="participant-form" method="dialog">
+      <h2>Ajouter un participant</h2>
+      <label>Contact à ajouter
+        <select id="participant-contact"></select>
+      </label>
+      <p id="participant-none" class="error">Aucun contact disponible : créez d’abord un contact pour
+        cette personne, échangez les clés et comparez le code de sécurité.</p>
+      <fieldset>
+        <legend>Pourra-t-il déchiffrer les anciens messages ?</legend>
+        <label class="choice">
+          <input type="radio" name="key-choice" value="new">
+          <span><strong>Non, créer une nouvelle clé</strong>
+            <span>+ Les anciens messages chiffrés lui restent illisibles.</span>
+            <span>− Chaque participant actuel doit déchiffrer l’annonce avant de continuer. Un message écrit
+              entre-temps avec l’ancienne clé sera illisible pour le nouveau.</span></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="key-choice" value="current">
+          <span><strong>Oui, partager la clé actuelle</strong>
+            <span>+ Plus simple : la clé ne change pas, et vous pouvez lui transmettre d’anciens messages chiffrés.</span>
+            <span>− Il peut lire tout ancien message chiffré qu’il se procure, même sans votre accord. C’est irréversible.</span></span>
+        </label>
+        <p class="muted">Dans les deux cas, l’historique ne lui est pas envoyé automatiquement.</p>
+      </fieldset>
+      <p class="muted">Ces noms seront visibles par tous les participants :</p>
+      <label>Nom du nouveau participant
+        <input id="name-newcomer" type="text" maxlength="100" autocomplete="off">
+      </label>
+      <div id="first-names">
+        <label>Votre nom
+          <input id="name-me" type="text" maxlength="100" autocomplete="off">
+        </label>
+        <label>Nom de votre interlocuteur actuel
+          <input id="name-peer" type="text" maxlength="100" autocomplete="off">
+        </label>
+      </div>
+      <label>Nom de la conversation
+        <input id="name-conversation" type="text" maxlength="100" autocomplete="off">
+      </label>
+      <p class="muted">Un participant ne peut pas être retiré ensuite.</p>
+      <p id="participant-error" class="error" role="alert"></p>
+      <div class="row end">
+        <button id="participant-cancel" type="button">Annuler</button>
+        <button id="participant-save" class="primary" type="submit">Ajouter</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="ask-dialog">
+    <p id="ask-text"></p>
+    <div class="row end">
+      <button id="ask-no" type="button">Annuler</button>
+      <button id="ask-yes" class="danger" type="button"></button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

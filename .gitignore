@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+
+# Ne jamais publier de coffre, de clé ni de pièce jointe.
+*.kdbx
+*.kdbx.*
+*.key
+*.keyx
+*.sirr
+*-fichiers/
+.env*

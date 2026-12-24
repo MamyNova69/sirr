@@ -1,0 +1,76 @@
+{
+  "name": "sirr",
+  "productName": "Sirr",
+  "version": "0.8.0",
+  "description": "Organise et chiffre vos conversations, sans jamais rien envoyer",
+  "homepage": "https://localhost/",
+  "author": "Sirr <sirr@localhost>",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && node scripts/start.mjs",
+    "test": "node --test test/core.test.js test/windows.test.js",
+    "test:ui": "npm run build && node --test test/ui.test.js",
+    "dist:linux": "npm run build && electron-builder --linux deb",
+    "dist:windows": "npm run build && node scripts/dist-windows.mjs"
+  },
+  "build": {
+    "appId": "app.sirr.desktop",
+    "files": [
+      "electron/**",
+      "dist/**",
+      "package.json",
+      "LICENSE"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "linux": {
+      "category": "Office",
+      "icon": "build/icon.png",
+      "syncDesktopName": true
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "fr_FR",
+        "en_US"
+      ],
+      "artifactName": "Sirr-Installation-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Sirr-Portable-${version}.${ext}"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "hash-wasm": "^4.13.0",
+    "kdbxweb": "^2.1.1",
+    "playwright-core": "^1.66.1"
+  },
+  "overrides": {
+    "@xmldom/xmldom": "^0.8.15"
+  },
+  "desktopName": "sirr.desktop"
+}
